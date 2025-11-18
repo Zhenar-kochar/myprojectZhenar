@@ -1,0 +1,54 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #fefaf6;
+    color: #3d2c2c;
+    margin: 0;
+    padding: 0;
+  }
+  
+  header {
+    background-color: #a0522d;
+    padding: 10px 0;
+  }
+  
+  nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+  }
+  
+  nav ul li {
+    margin: 0 15px;
+  }
+  
+  nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  
+  .about {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+    background: #fffaf0;
+    border-radius: 10px;
+    text-align: center;
+  }
+  
+  .profile-img {
+    width: 150px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+  }
+  
+  footer {
+    background-color: #3d2c2c;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    margin-top: 50px;
+  }
+  

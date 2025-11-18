@@ -1,0 +1,195 @@
+/* Navigation Styles */
+:root { /* Variables specific to navigation if not already in style.css */
+  --header-height: 70px;
+  /* --header-bg: #2c3e50; /* Defined in style.css */
+  /* --header-color: white; /* Defined in style.css */
+  --nav-link-hover-bg: rgba(255, 255, 255, 0.1); /* For dark headers */
+  /* If you had a light header, it might be: rgba(0, 0, 0, 0.05); */
+  --nav-link-active-color: var(--primary-color); /* Or choose another distinct color */
+}
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  background: var(--header-bg);
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); /* Softer, slightly larger shadow for better depth */
+  /* Optional: a very subtle border if you like that look */
+  /* border-bottom: 1px solid rgba(0, 0, 0, 0.1); */
+  transition: background-color var(--transition-speed) ease; /* For potential future scroll effects */
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 0 20px; /* Keep padding for content spacing */
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.main-nav ul {
+  display: flex;
+  list-style: none;
+  gap: 0.5rem; /* Slightly reduced gap for tighter packing if many items */
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav a {
+  color: var(--header-color);
+  text-decoration: none;
+  font-size: 1.1rem;
+  padding: 0.75rem 1.25rem; /* Adjusted padding for a slightly larger clickable area */
+  position: relative;
+  transition: color var(--transition-speed) ease, background-color var(--transition-speed) ease;
+  border-radius: 6px; /* Rounded corners for hover/active states */
+  font-weight: 500; /* Slightly bolder font */
+}
+
+/* Clearer Hover and Focus States */
+.main-nav a:hover,
+.main-nav a:focus { /* Added :focus for keyboard navigation */
+  color: var(--header-color); /* Keep text color, or change slightly if desired */
+  background-color: var(--nav-link-hover-bg);
+  outline: none; /* Remove default outline if providing other visual cues */
+}
+
+/* Underline Animation (kept from original, good effect) */
+.main-nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 5px; /* Adjusted position to not overlap with text too much */
+  left: 1.25rem; /* Align with padding */
+  right: 1.25rem; /* Align with padding */
+  width: calc(100% - 2.5rem); /* Adjust width based on padding */
+  height: 2px;
+  background-color: var(--nav-link-active-color);
+  transform: scaleX(0);
+  transition: transform var(--transition-speed) ease-in-out;
+  transform-origin: center; /* Animate from center for a nice effect */
+}
+
+.main-nav a:hover::after,
+.main-nav a:focus::after {
+  transform: scaleX(1);
+}
+
+/* More Distinct Active Link Style */
+.main-nav a.active {
+  color: var(--nav-link-active-color);
+  font-weight: 700; /* Bolder for active link */
+  background-color: var(--nav-link-hover-bg); /* Can also have a background */
+}
+
+.main-nav a.active::after {
+  transform: scaleX(1); /* Ensure underline is visible */
+  background-color: var(--nav-link-active-color);
+}
+
+
+/* Hamburger Icon */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem; /* Keep padding */
+  border-radius: 4px; /* Add border-radius */
+  transition: background-color var(--transition-speed) ease;
+}
+
+.hamburger:hover,
+.hamburger:focus {
+  background-color: var(--nav-link-hover-bg); /* Subtle feedback */
+  outline: none;
+}
+
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 2px; /* Can make it 3px for slightly thicker lines */
+  background-color: var(--header-color);
+  margin: 5px 0;
+  transition: all var(--transition-speed) ease;
+}
+
+/* Responsive Styles for Mobile Menu */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+    z-index: 1001;
+  }
+
+  .main-nav {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    width: 100%;
+    height: calc(100vh - var(--header-height));
+    background: var(--header-bg);
+    /* Add a subtle shadow to the mobile menu itself if it overlays content */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    padding: 1rem 0; /* Top/bottom padding for the nav container */
+    transform: translateX(-100%);
+    transition: transform var(--transition-speed) ease-in-out;
+    z-index: 1000;
+    overflow-y: auto;
+  }
+
+  .main-nav.active {
+    transform: translateX(0);
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    align-items: stretch; /* Make items take full width */
+    gap: 0; /* Remove gap, use padding/borders for separation */
+  }
+
+  .main-nav a {
+    display: block; /* Full width clickable area */
+    width: 100%;
+    text-align: left; /* Align text to the left for a more standard list view */
+    padding: 1rem 2rem; /* Generous padding for touch */
+    border-radius: 0; /* Remove border-radius from individual links in mobile */
+    border-bottom: 1px solid var(--nav-link-hover-bg); /* Subtle separator */
+  }
+  
+  .main-nav ul li:last-child a {
+    border-bottom: none; /* Remove border from the last item */
+  }
+
+  .main-nav a:hover,
+  .main-nav a:focus {
+    background-color: var(--primary-color); /* More prominent hover on mobile */
+    color: white; /* Ensure text is visible on primary color bg */
+  }
+
+  .main-nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: bold;
+  }
+
+  .main-nav a::after {
+    display: none; /* Typically hide the underline effect on mobile list view */
+  }
+
+  /* Hamburger animation (already good, no changes needed unless desired) */
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+}

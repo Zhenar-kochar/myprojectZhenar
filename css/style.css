@@ -1,0 +1,382 @@
+/* Base styles */
+:root {
+  --primary-color: #3498db;
+  --secondary-color: #2c3e50; /* Used as header background */
+  --text-color: #333;
+  --background-color: #f8f9fa;
+  --transition-speed: 0.3s;
+
+  /* Variables from navigation.css for consolidation */
+  --header-height: 70px;
+  --header-bg: var(--secondary-color); /* Or #2c3e50 directly */
+  --header-color: white;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--text-color);
+  background-color: var(--background-color);
+  padding-top: var(--header-height); /* Ensures content isn't hidden by fixed header */
+  min-height: 100vh;
+  overflow-x: hidden; /* Good for preventing horizontal scroll issues */
+}
+
+/* Class for when mobile menu is open to prevent body scroll if desired */
+body.menu-open {
+  /* overflow: hidden; /* Uncomment if you want to prevent body scrolling when mobile menu is open */
+}
+
+/* Ensure content is visible (used generally, not just for animations) */
+main {
+  /* opacity: 1; /* Not strictly needed, elements are opaque by default */
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Animation initial state (for Intersection Observer) */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out; /* Added transition for JS .visible class */
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* Layout */
+.container { /* This is used as a wrapper in your HTML body */
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px; /* Add horizontal padding if this container wraps main content sections */
+}
+
+/* Typography */
+h1 {
+  font-size: 3rem;
+  color: var(--secondary-color);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+h2 {
+  font-size: 2.5rem;
+  color: var(--secondary-color);
+  margin-bottom: 1rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+
+
+/* Profile Section */
+.profile-container {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  padding: 2rem;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  margin: 2rem 0;
+}
+
+.profile-img {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid var(--primary-color);
+  transition: transform var(--transition-speed) ease;
+}
+
+.profile-img:hover {
+  transform: scale(1.05);
+}
+
+.intro-text { /* Added for better layout if text is next to image */
+  flex: 1;
+}
+
+
+/* Image Grid */
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin: 3rem 0;
+}
+
+.image-grid img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease; /* Added box-shadow transition */
+}
+
+.image-grid img:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Enhanced hover effect */
+}
+
+/* Course Cards */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.course-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease; /* Added box-shadow transition */
+  display: flex; /* For better internal alignment */
+  flex-direction: column; /* Stack items vertically */
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15); /* Enhanced hover effect */
+}
+
+.course-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: var(--primary-color); /* Example: give icon a color */
+}
+
+.course-card h3 { /* Style course card titles */
+  margin-bottom: 0.5rem;
+  color: var(--secondary-color);
+}
+
+.course-card p {
+  margin-bottom: 1rem;
+  flex-grow: 1; /* Allows p to take available space, pushing tags down */
+}
+
+.course-tags {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: auto; /* Pushes tags to the bottom if card heights vary */
+}
+
+.tag {
+  background: var(--primary-color);
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+/* Footer */
+footer {
+  background: var(--secondary-color);
+  color: white;
+  text-align: center;
+  padding: 2rem;
+  margin-top: 4rem;
+}
+
+
+
+/* Video Grid */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* Slightly smaller min for flexibility */
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.video-grid video {
+  width: 100%;
+  height: auto; /* Maintain aspect ratio */
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  background-color: #000; /* Add a background for videos before they load or if controls are transparent */
+}
+
+/* Section Headers */
+section {
+  margin: 4rem 0;
+  padding: 0 1rem; /* Add some padding to sections on smaller screens */
+}
+
+section h2 {
+  text-align: center;
+  margin-bottom: 2.5rem; /* Increased margin */
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+section h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: var(--primary-color);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  h1 { font-size: 2.2rem; } /* Adjusted */
+  h2 { font-size: 1.8rem; } /* Adjusted */
+  
+  .profile-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
+    gap: 1.5rem; /* Adjusted gap */
+  }
+  
+  .profile-img {
+    width: 200px; /* Or even 150px for smaller screens */
+    height: 200px; /* Or 150px */
+  }
+  
+  .image-grid {
+    grid-template-columns: 1fr; /* Single column for smaller screens */
+    gap: 1.5rem; /* Adjusted gap */
+  }
+
+  .courses-grid {
+    grid-template-columns: 1fr; /* Single column */
+  }
+
+  .video-grid {
+    grid-template-columns: 1fr; /* Single column */
+  }
+
+  main {
+    padding: 1.5rem 0.5rem; /* Adjust main padding */
+  }
+}
+
+/* Contact Form */
+.contact-container {
+  max-width: 800px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .contact-container {
+    padding: 1.5rem;
+    margin: 2rem auto;
+  }
+}
+
+.contact-info {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: var(--secondary-color);
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 0.8rem;
+  border: 1px solid #ccc; /* Simplified border */
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease; /* Added box-shadow transition */
+  background-color: #fff; /* Ensure background is white */
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--primary-color);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(var(--primary-color), 0.2); /* Focus ring */
+}
+
+.submit-btn {
+  background: var(--primary-color);
+  color: white;
+  padding: 1rem 1.5rem; /* Adjusted padding */
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform var(--transition-speed) ease,
+              box-shadow var(--transition-speed) ease,
+              background-color var(--transition-speed) ease; /* Added background transition */
+  font-weight: 600;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4); /* Slightly more visible shadow */
+  background-color: #2980b9; /* Darken button on hover */
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+}
+
+
+
+
+
+table {
+    width: 70%;
+    border-collapse: collapse;
+    margin: 30px auto;
+    font-family: Arial, sans-serif;
+}
+th, td {
+    border: 1px solid #444;
+    padding: 10px;
+    text-align: left;
+}
+th {
+    background-color: green;
+}
+caption {
+    caption-side: top;
+    font-size: 1.6em;
+    margin-bottom: 12px;
+}
+td.description {
+    width: 50%;
+}
